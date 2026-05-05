@@ -1,0 +1,215 @@
+/* =============================================
+   HOWA — NUXT — GLOBAL STYLES
+   ============================================= */
+
+/* ---- THEME TOKENS ---- */
+:root {
+  --color-background: #F4EFE6;
+  --color-foreground: #2A2825;
+  --color-accent: #E35D40;
+  --color-surface: #EBE4D8;
+  --color-white-pure: #FFFFFF;
+  --font-sans: 'Manrope', sans-serif;
+  --font-serif: 'Newsreader', serif;
+
+  /* Legacy tokens kept for compat */
+  --howa-bg: #F4EFE6;
+  --howa-bg-2: #EBE4D8;
+  --howa-surface: #EBE4D8;
+  --howa-accent: #E35D40;
+  --howa-text: #2A2825;
+  --howa-text-2: #6B6660;
+  --howa-text-muted: #ccc;
+  --howa-border: rgba(42,40,37,0.12);
+}
+
+/* ---- RESET & BASE ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html, body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+body {
+  background-image: radial-gradient(rgba(42, 40, 37, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+a, button, [role="button"], input, select, textarea {
+  cursor: none;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* ---- SCROLLBAR ---- */
+::-webkit-scrollbar { display: none; }
+
+/* ---- ORGANIC SHAPES ---- */
+.arch-clip { clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%); }
+.pill-clip { border-radius: 999px; }
+.window-clip { border-radius: 50vw 50vw 0 0; }
+
+.text-outline-dark {
+  -webkit-text-stroke: 1px rgba(42, 40, 37, 0.3);
+  color: transparent;
+}
+
+/* ---- MARQUEE ---- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-rev {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.marquee-track     { animation: marquee     38s linear infinite; }
+.marquee-track-rev { animation: marquee-rev 38s linear infinite; }
+
+/* ---- FLOAT ---- */
+@keyframes float-y  { 0%,100%{transform:translateY(0)}  50%{transform:translateY(-8px)} }
+@keyframes float-y2 { 0%,100%{transform:translateY(0)}  50%{transform:translateY(10px)} }
+@keyframes float-y3 { 0%,100%{transform:translateY(0)}  50%{transform:translateY(-14px)} }
+.float-y  { animation: float-y  5.0s ease-in-out infinite; }
+.float-y2 { animation: float-y2 6.5s ease-in-out infinite; }
+.float-y3 { animation: float-y3 7.5s ease-in-out infinite; }
+
+/* ---- SHIMMER ---- */
+@keyframes shimmer-sweep {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg,
+    var(--howa-text) 0%, var(--howa-text) 40%,
+    var(--howa-accent) 50%,
+    var(--howa-text) 60%, var(--howa-text) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 6s linear infinite;
+}
+
+/* ---- BLINK ---- */
+@keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+.cursor-blink {
+  animation: blink 1s steps(1) infinite;
+  display: inline-block; width: 9px; height: 1.1em;
+  background: var(--howa-accent); margin-left: 6px; vertical-align: -2px;
+}
+@keyframes accent-blink { 0%,100%{opacity:1} 50%{opacity:0.35} }
+.accent-blink { animation: accent-blink 2.4s ease-in-out infinite; }
+
+/* ---- PULSE ---- */
+@keyframes pulse-radial {
+  0%,100%{opacity:.04;transform:scale(1)}
+  50%{opacity:.08;transform:scale(1.06)}
+}
+.pulse-radial { animation: pulse-radial 5s ease-in-out infinite; }
+
+/* ---- UTILITY ---- */
+.hairline   { border: 1px solid var(--howa-border); }
+.hairline-t { border-top:    1px solid var(--howa-border); }
+.hairline-b { border-bottom: 1px solid var(--howa-border); }
+.hairline-r { border-right:  1px solid var(--howa-border); }
+.hairline-l { border-left:   1px solid var(--howa-border); }
+
+.text-howa-accent { color: var(--howa-accent); }
+.text-howa-2      { color: var(--howa-text-2); }
+.bg-howa-accent   { background: var(--howa-accent); }
+.bg-howa-surface  { background: var(--howa-surface); }
+.bg-howa-bg2      { background: var(--howa-bg-2); }
+.bg-howa-bg       { background: var(--howa-bg); }
+
+.glass {
+  background: rgba(244,239,230,0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--howa-border);
+}
+
+.accent-glow {
+  background: radial-gradient(circle at center, rgba(227,93,64,0.18) 0%, rgba(227,93,64,0) 60%);
+  pointer-events: none;
+}
+
+.dashed-line {
+  background-image: linear-gradient(90deg, var(--howa-accent) 50%, transparent 50%);
+  background-size: 12px 1px;
+  background-repeat: repeat-x;
+  height: 1px;
+}
+
+.card-hover { transition: transform 200ms ease, border-color 200ms ease; }
+.card-hover:hover { transform: scale(1.02); border-color: rgba(227,93,64,0.3); }
+
+.nav-link { position: relative; padding-bottom: 4px; }
+.nav-link::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  height: 1px; width: 100%; background: var(--howa-accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 250ms ease;
+}
+.nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+
+.btn-outline {
+  border: 1px solid rgba(42,40,37,0.2);
+  color: var(--howa-text);
+  background: transparent;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.btn-outline:hover { background: var(--howa-accent); color: #fff; border-color: var(--howa-accent); }
+
+.btn-accent {
+  background: var(--howa-accent); color: #fff;
+  border: 1px solid var(--howa-accent);
+  transition: background 200ms ease, color 200ms ease;
+}
+.btn-accent:hover { background: transparent; color: var(--howa-accent); }
+
+/* ---- TYPOGRAPHY HELPERS ---- */
+.howa-h1 {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  line-height: 0.95; letter-spacing: -0.02em; color: var(--howa-text);
+  font-size: clamp(2.6rem, 7.6vw, 7rem);
+}
+.howa-h2 {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  line-height: 1; letter-spacing: -0.015em; color: var(--howa-text);
+  font-size: clamp(2rem, 5.4vw, 4.6rem);
+}
+.howa-eyebrow {
+  font-family: var(--font-sans); text-transform: uppercase;
+  letter-spacing: 0.18em; font-size: clamp(0.68rem, 0.78vw, 0.78rem);
+  color: var(--howa-text-2);
+}
+.howa-body {
+  font-family: var(--font-sans); color: var(--howa-text-2);
+  font-size: clamp(0.92rem, 1.05vw, 1.05rem); line-height: 1.65;
+}
+
+/* ---- TRANSITIONS ---- */
+.transition-opacity { transition-property: opacity; transition-timing-function: ease; }
+.duration-1000 { transition-duration: 1000ms; }
+.opacity-0 { opacity: 0; }
+.opacity-100 { opacity: 1; }
+.h-screen { height: 100vh; }
+.overflow-hidden { overflow: hidden; }
